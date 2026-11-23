@@ -1,21 +1,44 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FormularioProducto } from '../FormularioProducto/FormularioProducto';
+import { db } from '../../firebase/config';
+import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
 
-export function FormularioContainer() {
-    const [datosForm, setDatosForm] = useState({
+export function FormularioContainer({
+    productoAEditar,
+    setProductoAEditar,
+    onProductoActualizado
+}) {
+    const estadoInicialForm = {
         nombre: '',
         precio: '',
-        stock: ''
-    });
+        stock: '',
+        categoria: '',
+        imagen: ''
+    };
 
+    const [datosForm, setDatosForm] = useState(estadoInicialForm);
     const [imagenFile, setImagenFile] = useState(null);
     const [cargando, setCargando] = useState(false);
+
+    useEffect(() => {
+        if (productoAEditar) {
+            setDatosForm({
+                nombre: productoAEditar.Nombre || '',
+                precio: productoAEditar.Precio ?? '',
+                stock: productoAEditar.Stock ?? '',
+                categoria: productoAEditar.Categoria || '',
+                imagen: productoAEditar.Imagen || ''
+            });
+        } else {
+            setDatosForm(estadoInicialForm);
+            setImagenFile(null);
+        }
+    }, [productoAEditar]);
 
     const manejarCambio = (e) => {
         const { name, value } = e.target;
 
-        setDatosForm((datosAnteriores) => ({
+        setDatosForm(datosAnteriores => ({
             ...datosAnteriores,
             [name]: value
         }));
@@ -24,6 +47,12 @@ export function FormularioContainer() {
     const manejarCambioImagen = (e) => {
         const archivo = e.target.files?.[0] || null;
         setImagenFile(archivo);
+    };
+
+    const cancelarEdicion = () => {
+        setProductoAEditar(null);
+        setDatosForm(estadoInicialForm);
+        setImagenFile(null);
     };
 
     const manejarEnvio = async (e) => {
@@ -48,17 +77,17 @@ export function FormularioContainer() {
             return;
         }
 
-        if (!imagenFile) {
+        if (!productoAEditar && !imagenFile) {
             alert('Por favor, seleccioná una imagen para el libro.');
             return;
         }
 
-        if (!imagenFile.type.startsWith('image/')) {
+        if (imagenFile && !imagenFile.type.startsWith('image/')) {
             alert('El archivo seleccionado no parece ser una imagen.');
             return;
         }
 
-        if (imagenFile.size > 32 * 1024 * 1024) {
+        if (imagenFile && imagenFile.size > 32 * 1024 * 1024) {
             alert('La imagen supera el límite de 32 MB.');
             return;
         }
@@ -66,44 +95,75 @@ export function FormularioContainer() {
         setCargando(true);
 
         try {
-            const apiKey = '728ca5f90fb241e1176da28de290aaa9';
+            let urlImagen = datosForm.imagen;
 
-            const formData = new FormData();
-            formData.append('image', imagenFile, imagenFile.name);
+            if (imagenFile) {
+                const apiKey = 'TU_API_KEY_DE_IMGBB';
 
-            const respuesta = await fetch(
-                `https://api.imgbb.com/1/upload?key=${apiKey}`,
-                {
-                    method: 'POST',
-                    body: formData
-                }
-            );
+                const formData = new FormData();
+                formData.append('image', imagenFile, imagenFile.name);
 
-            const resultado = await respuesta.json();
-
-            if (!respuesta.ok || !resultado.success) {
-                throw new Error(
-                    resultado.error?.message ||
-                    'No se pudo subir la imagen a ImgBB.'
+                const respuesta = await fetch(
+                    `https://api.imgbb.com/1/upload?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        body: formData
+                    }
                 );
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok || !resultado.success) {
+                    throw new Error(
+                        resultado.error?.message ||
+                        'Error al subir la imagen a ImgBB.'
+                    );
+                }
+
+                urlImagen = resultado.data.url;
             }
 
-            const productoCompleto = {
-                nombre: datosForm.nombre.trim(),
-                precio: Number(datosForm.precio),
-                stock: Number(datosForm.stock),
-                urlImagen: resultado.data.url
+            const productoFinal = {
+                Nombre: datosForm.nombre.trim(),
+                Precio: Number(datosForm.precio),
+                Stock: Number(datosForm.stock),
+                Categoria: datosForm.categoria,
+                Imagen: urlImagen
             };
 
-            console.log('Datos del producto preparados:', productoCompleto);
+            if (productoAEditar) {
+                const docRef = doc(
+                    db,
+                    'productos nacionales',
+                    productoAEditar.Id
+                );
 
-            alert(
-                '¡Imagen subida correctamente!'
-            );
+                await updateDoc(docRef, productoFinal);
+
+                if (onProductoActualizado) {
+                    onProductoActualizado({
+                        ...productoAEditar,
+                        ...productoFinal
+                    });
+                }
+
+                alert('Producto actualizado correctamente.');
+            } else {
+                await addDoc(
+                    collection(db, 'productos nacionales'),
+                    productoFinal
+                );
+
+                alert('Producto agregado correctamente.');
+            }
+
+            setDatosForm(estadoInicialForm);
+            setImagenFile(null);
+            setProductoAEditar(null);
 
         } catch (error) {
-            console.error('Error al procesar el producto:', error);
-            alert(`No se pudo procesar el producto: ${error.message}`);
+            console.error('Error al guardar el producto:', error);
+            alert(`No se pudo guardar el producto: ${error.message}`);
         } finally {
             setCargando(false);
         }
@@ -115,6 +175,8 @@ export function FormularioContainer() {
             manejarCambio={manejarCambio}
             manejarEnvio={manejarEnvio}
             manejarCambioImagen={manejarCambioImagen}
+            cancelarEdicion={cancelarEdicion}
+            modoEdicion={Boolean(productoAEditar)}
             cargando={cargando}
         />
     );

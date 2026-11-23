@@ -4,10 +4,13 @@ import { useState } from 'react';
 import styles from './Item.module.css';
 
 export function Item({ id, nombre, precio, stock, imagen }) {
+
     const producto = { id, nombre, precio, stock, imagen };
+
+    const { addToCart, getCantidadActual } = useCart();
     const [cantidad, setCantidad] = useState(0);
 
-    const { addToCart } = useCart();
+    const cantidadActual = getCantidadActual(producto.id);
 
     const handleAddToCart = () => {
     if (cantidad <= 0) {
@@ -20,6 +23,11 @@ export function Item({ id, nombre, precio, stock, imagen }) {
     alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
     };
 
+    const [esFavorito, setEsFavorito] = useState(false);
+    const marcarComoFavorito = () => {
+        setEsFavorito(!esFavorito);
+    };
+    
     const incrementar = () => {
         if (cantidad < stock) {
             setCantidad(cantidad + 1);
@@ -70,7 +78,7 @@ export function Item({ id, nombre, precio, stock, imagen }) {
                     −
                 </button>
 
-                <span className={styles.cantidad}>{cantidad}</span>
+                <span className={styles.cantidad}>{cantidadActual}</span>
 
                 <button
                     type="button"

@@ -35,6 +35,22 @@ export const CartProvider = ({ children }) => {
             return [...prevCart, { ...producto, quantity }];
         });
     };
+    // Función para eliminar un producto del carrito
+    const removeItem = (productoId) => {
+        const updateCart = cart.filter(item => item.id !== productoId);
+        setCart(updateCart);
+    };
+
+    //Funcion para verificar si un producto ya está en el carrito
+    const isInCart = (productoId) => {
+        return cart.some(item => item.id === productoId);
+    };
+
+    // Función para obtener la cantidad actual de un producto en el carrito
+    const getCantidadActual = (productoId) => {
+        const item = cart.find(item => item.id === productoId);
+        return item ? item.quantity: 0;
+    };
 
     const clearCart = () => {
         setCart([]);
@@ -58,7 +74,10 @@ export const CartProvider = ({ children }) => {
                 addToCart,
                 clearCart,
                 getCartQuantity,
-                getCartTotal
+                getCartTotal,
+                getCantidadActual,
+                removeItem,
+                isInCart
             }}
         >
             {children}

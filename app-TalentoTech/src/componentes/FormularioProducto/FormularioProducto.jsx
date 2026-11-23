@@ -7,6 +7,8 @@ export function FormularioProducto({
     manejarCambio,
     manejarEnvio,
     manejarCambioImagen,
+    cancelarEdicion,
+    modoEdicion,
     cargando
 }) {
     return (
@@ -14,7 +16,7 @@ export function FormularioProducto({
             <div className={styles.encabezado}>
                 <span className={styles.subtitulo}>GESTIÓN DE LA LIBRERÍA</span>
                 <h1 className="text-3xl sm:text-4xl font-bold">
-                    Agregar un libro
+                    {modoEdicion ? 'Editar libro' : 'Agregar nuevo libro'}
                 </h1>
                 <p>
                     Completá los datos para incorporar un nuevo libro al catálogo.
@@ -81,9 +83,14 @@ export function FormularioProducto({
                         name="imagen"
                         accept="image/*"
                         onChange={manejarCambioImagen}
-                        required
+                        required={!modoEdicion}
                     />
-                    <small>Seleccioná una imagen desde tu computadora.</small>
+                    {modoEdicion && datosForm.imagen && (
+                        <div>
+                            <p>Imagen actual:</p>
+                            <img src={datosForm.imagen} alt="Imagen actual del libro" style={{width: 100}} />
+                        </div>
+                    )}
                 </div>
 
                 <button
@@ -91,9 +98,19 @@ export function FormularioProducto({
                     type="submit"
                     disabled={cargando}
                 >
-                    {cargando ? 'Subiendo imagen...' : 'Agregar libro al catálogo'}
+                    {modoEdicion ? 'Actualizar libro' : 'Agregar libro al catálogo'}
                 </button>
 
+                {modoEdicion && (
+                    <button
+                        className={`${styles.botonCancelar} w-full py-3 px-4 mt-2`}
+                        type="button"
+                        onClick={cancelarEdicion}
+                    >
+                        Cancelar edición
+                    </button>
+                )}
+                
                 {cargando && (
                     <p className={styles.mensajeCarga} role="status">
                         Estamos procesando la imagen. Esperá un momento...

@@ -1,5 +1,6 @@
 import React from "react";
 import {useCart} from '../../context/CartContext';
+import {Link} from 'react-router-dom';
 
 const Cart = () => {
     const {cart, clearCart, getCartTotal} = useCart();
@@ -9,6 +10,9 @@ const Cart = () => {
             <div>
                 <h1>El carrito está vacío</h1>
                 <p>Agregá productos para verlos aquí</p>
+                <Link to="/productos">
+                Ver productos
+                </Link>
             </div>
         );
     }
@@ -27,6 +31,9 @@ const Cart = () => {
             <hr></hr>
             <h3>Total a pagar: ${getCartTotal()}</h3>
             <button onClick={clearCart}> Vaciar carrito </button>
+            <Link to="/" onClick={()=>alert("Gracias por comprar")}>
+            Finalizar compra
+            </Link>
         </div>
     );
 }
