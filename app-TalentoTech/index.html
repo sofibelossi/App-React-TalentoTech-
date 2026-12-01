@@ -4,9 +4,43 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app-talentotech</title>
+    <title>Librería Online</title>
+
+    <style>
+      body {
+        margin: 0;
+        background-color: #f8eedc;
+      }
+      #pantalla-carga {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f8eedc;
+        z-index: 9999;
+      }
+      .spinner-inicial {
+        width: 48px;
+        height: 48px;
+        border: 5px solid #e8d1a7;
+        border-top-color: #743014;
+        border-radius: 50%;
+        animation: girar 0.8s linear infinite;
+      }
+
+      @keyframes girar {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      </style>
   </head>
+
   <body>
+    <div id="pantalla-carga">
+      <div class="spinner-inicial"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

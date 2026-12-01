@@ -1,0 +1,135 @@
+
+.contenedorLogin {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: #f8eedc;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    display: inline-block;
+    color: #84592b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.encabezado h1 {
+    color: #743014;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.encabezado p {
+    color: #84592b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    color: #442d1c;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d6c09b;
+    border-radius: 8px;
+    background-color: white;
+    color: #442d1c;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus {
+    border-color: #743014;
+    box-shadow: 0 0 0 3px rgba(116, 48, 20, 0.12);
+}
+
+.campo input::placeholder {
+    color: #a99a84;
+}
+
+.botonLogin {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    background-color: #743014;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botonLogin:hover:not(:disabled) {
+    background-color: #442d1c;
+    transform: translateY(-2px);
+}
+
+.botonLogin:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mensajeError {
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #f3dddd;
+    color: #a52b2b;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.pie {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e8d1a7;
+    text-align: center;
+}
+
+.pie p {
+    color: #84592b;
+    font-size: 0.9rem;
+}
+
+.pie a {
+    color: #743014;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pie a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .contenedorLogin {
+        padding: 25px 15px;
+    }
+}

@@ -13,7 +13,9 @@ export function FormularioContainer({
         precio: '',
         stock: '',
         categoria: '',
-        imagen: ''
+        imagen: '',
+        descripcion: '',
+        destacado: false
     };
 
     const [datosForm, setDatosForm] = useState(estadoInicialForm);
@@ -27,7 +29,9 @@ export function FormularioContainer({
                 precio: productoAEditar.Precio ?? '',
                 stock: productoAEditar.Stock ?? '',
                 categoria: productoAEditar.Categoria || '',
-                imagen: productoAEditar.Imagen || ''
+                imagen: productoAEditar.Imagen || '',
+                descripcion: productoAEditar.Descripcion || '',
+                destacado: productoAEditar.Destacado ?? false
             });
         } else {
             setDatosForm(estadoInicialForm);
@@ -36,11 +40,11 @@ export function FormularioContainer({
     }, [productoAEditar]);
 
     const manejarCambio = (e) => {
-        const { name, value } = e.target;
+        const { name, value, type, checked } = e.target;
 
         setDatosForm(datosAnteriores => ({
             ...datosAnteriores,
-            [name]: value
+            [name]: type === 'checkbox' ? checked : value
         }));
     };
 
@@ -98,7 +102,7 @@ export function FormularioContainer({
             let urlImagen = datosForm.imagen;
 
             if (imagenFile) {
-                const apiKey = 'TU_API_KEY_DE_IMGBB';
+                const apiKey = import.meta.env.VITE_IMGBB_API_KEY;
 
                 const formData = new FormData();
                 formData.append('image', imagenFile, imagenFile.name);
@@ -128,7 +132,9 @@ export function FormularioContainer({
                 Precio: Number(datosForm.precio),
                 Stock: Number(datosForm.stock),
                 Categoria: datosForm.categoria,
-                Imagen: urlImagen
+                Imagen: urlImagen,
+                Descripcion: datosForm.descripcion,
+                Destacado: datosForm.destacado
             };
 
             if (productoAEditar) {

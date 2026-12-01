@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 import {getFirestore} from "firebase/firestore";
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyA6FBVfj8bICyI6RXjk8RZOODdJJ4gsmGc",
-  authDomain: "tienda-de-libros-en-react.firebaseapp.com",
-  projectId: "tienda-de-libros-en-react",
-  storageBucket: "tienda-de-libros-en-react.firebasestorage.app",
-  messagingSenderId: "326130488328",
-  appId: "1:326130488328:web:bea032912d7d072ae96dbd"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 // Initialize Firebase

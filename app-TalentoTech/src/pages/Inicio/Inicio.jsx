@@ -1,5 +1,6 @@
 
-import { ItemListContainer } from '../ItemListContainer/ItemListContainer';
+
+import { ItemListContainer } from '../../componentes/ItemListContainer/ItemListContainer';
 import styles from './Inicio.module.css';
 
 export function Inicio() {

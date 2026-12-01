@@ -3,10 +3,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import styles from "./Header.module.css";
 import {useCart} from '../../context/CartContext';
+import {useAuth} from '../../context/AuthContext';
+
 
 function Header() {
-  const { getCartQuantity } = useCart();
+  const { getCartQuantity, clearCart } = useCart();
   const totalItems = getCartQuantity();
+  const {user, logout} = useAuth();
   return (
     <header className={`${styles.header} w-full px-6 py-5`}>
       <h1 className="text-2xl sm:text-3xl font-bold">
@@ -34,17 +37,36 @@ function Header() {
           </li>
 
           <li>
-            <Link className={styles.navLink} to="/alta-productos">
-              Alta de productos
+            <Link className={styles.navLink} to="/carrito">
+              Carrito {totalItems > 0 && 
+              <span>({totalItems})</span>}
             </Link>
           </li>
 
-          <li>
-            <Link className={styles.navLink} to="/carrito">
-              Carrito {totalItems > 0 && 
-              <span>{totalItems}</span>}
-            </Link>
-          </li>
+          {user ? (
+            <>
+              {user.rol === 'admin' && (
+                <li>
+                  <Link className={styles.navLink} to="/gestion">Gestion</Link>
+                </li>
+              )}
+
+              <li>
+                <span className={styles.navLink}>¡Hola, {user.email}!</span>
+              </li>
+
+              <li>
+                <button onClick={() => {
+                  clearCart();
+                  logout();
+                }} className={styles.navLink}>Cerrar sesión</button>
+              </li>
+            </>
+          ):(
+            <li>
+              <Link className={styles.navLink} to="/login">Login</Link>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

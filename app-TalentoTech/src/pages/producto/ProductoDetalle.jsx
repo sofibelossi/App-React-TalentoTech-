@@ -1,7 +1,8 @@
-
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Item } from '../Item/Item';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../../firebase/config';
+import {Item} from '../../componentes/Item/Item';
 import styles from './ProductoDetalle.module.css';
 
 const ProductoDetalle = () => {
@@ -12,35 +13,32 @@ const ProductoDetalle = () => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        setCargando(true);
-        setError(null);
-        setProducto(null);
+        const obtenerProducto = async () => {
+            try {
+                setCargando(true);
+                setError(null);
 
-        fetch('/data/productos.json')
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error('No se pudo cargar la información del producto.');
-                }
+                const productoRef = doc(db, 'productos nacionales', id);
+                const productoSnap = await getDoc(productoRef);
 
-                return res.json();
-            })
-            .then((data) => {
-                const productoEncontrado = data.find(
-                    (p) => String(p.id) === id
-                );
-
-                if (!productoEncontrado) {
+                if (!productoSnap.exists()) {
                     throw new Error('Producto no encontrado.');
                 }
 
-                setProducto(productoEncontrado);
-            })
-            .catch((error) => {
+                setProducto({
+                    ...productoSnap.data(),
+                    id: productoSnap.id
+                });
+
+            } catch (error) {
+                console.error('Error al obtener el producto:', error);
                 setError(error.message);
-            })
-            .finally(() => {
+            } finally {
                 setCargando(false);
-            });
+            }
+        };
+
+        obtenerProducto();
     }, [id]);
 
     if (cargando) {
@@ -73,8 +71,8 @@ const ProductoDetalle = () => {
                 <div className={styles.imagenContenedor}>
                     <img
                         className={styles.imagen}
-                        src={producto.urlImagen || producto.imagen}
-                        alt={`Portada de ${producto.nombre}`}
+                        src={producto.Imagen}
+                        alt={`Portada de ${producto.Nombre}`}
                     />
                 </div>
 
@@ -82,11 +80,11 @@ const ProductoDetalle = () => {
                     <span className={styles.etiqueta}>DETALLE DEL LIBRO</span>
 
                     <h1 className="text-3xl sm:text-4xl font-bold">
-                        {producto.nombre}
+                        {producto.Nombre}
                     </h1>
 
                     <p className={styles.precio}>
-                        ${Number(producto.precio).toLocaleString('es-AR')}
+                        ${Number(producto.Precio).toLocaleString('es-AR')}
                     </p>
 
                     <div className={styles.divisor}></div>
@@ -94,19 +92,19 @@ const ProductoDetalle = () => {
                     <h2>Descripción</h2>
 
                     <p className={styles.descripcion}>
-                        {producto.descripcion || 'No hay una descripción disponible para este libro.'}
+                        {producto.Descripcion || 'No hay una descripción disponible para este libro.'}
                     </p>
 
                     <p className={styles.stock}>
-                        Stock disponible: <strong>{producto.stock ?? 0}</strong>
+                        Stock disponible: <strong>{producto.Stock ?? 0}</strong>
                     </p>
 
                     <div className={styles.comprar}>
                         <Item
                             id={producto.id}
-                            nombre={producto.nombre}
-                            precio={producto.precio}
-                            stock={producto.stock ?? 0}
+                            nombre={producto.Nombre}
+                            precio={producto.Precio}
+                            stock={producto.Stock ?? 0}
                         />
                     </div>
                 </div>

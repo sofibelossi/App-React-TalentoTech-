@@ -1,0 +1,180 @@
+
+.gestion {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    color: #442d1c;
+}
+
+.titulo {
+    color: #743014;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e8d1a7;
+}
+
+.seccionFormulario {
+    margin-bottom: 45px;
+}
+
+.seccionListado {
+    margin-top: 30px;
+}
+
+.encabezadoListado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.encabezadoListado h3 {
+    color: #743014;
+    font-size: 1.5rem;
+}
+
+.encabezadoListado span {
+    background-color: #e8d1a7;
+    color: #743014;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tablaContenedor {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #fffaf2;
+    border: 1px solid #e8d1a7;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(68, 45, 28, 0.08);
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 700px;
+}
+
+.tabla thead {
+    background-color: #743014;
+    color: #fffaf2;
+}
+
+.tabla th {
+    padding: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabla td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #e8d1a7;
+    font-size: 0.95rem;
+}
+
+.tabla tbody tr {
+    transition: background-color 0.2s;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: #f8eedc;
+}
+
+.tabla tbody tr:hover {
+    background-color: #f0dfc1;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nombreProducto {
+    font-weight: 600;
+    color: #442d1c;
+}
+
+.precio {
+    color: #743014;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.noDestacado {
+    color: #84592b;
+    font-size: 0.85rem;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.botonEditar,
+.botonEliminar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.botonEditar {
+    background-color: #e8d1a7;
+    color: #743014;
+}
+
+.botonEditar:hover {
+    background-color: #d6b984;
+    transform: translateY(-2px);
+}
+
+.botonEliminar {
+    background-color: #f3dddd;
+    color: #a52b2b;
+}
+
+.botonEliminar:hover {
+    background-color: #e8bebe;
+    transform: translateY(-2px);
+}
+
+.sinProductos {
+    padding: 30px;
+    text-align: center;
+    color: #84592b;
+    background-color: #fffaf2;
+    border: 1px solid #e8d1a7;
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .gestion {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .titulo {
+        font-size: 1.6rem;
+    }
+
+    .encabezadoListado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezadoListado h3 {
+        font-size: 1.3rem;
+    }
+}

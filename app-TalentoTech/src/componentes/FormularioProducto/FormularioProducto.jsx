@@ -1,6 +1,31 @@
 
+
 import React from 'react';
+import styled from 'styled-components';
 import styles from './FormularioProducto.module.css';
+import { Spinner } from '../Spinner/Spinner';
+
+const ContenedorDestacado = styled.label`
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background-color: #fffaf2;
+    border: 1px solid #e8d1a7;
+    border-radius: 10px;
+    color: #743014;
+    font-weight: 600;
+    cursor: pointer;
+`;
+
+const CheckboxDestacado = styled.input.attrs({
+    type: 'checkbox'
+})`
+    width: 19px;
+    height: 19px;
+    accent-color: #743014;
+    cursor: pointer;
+`;
 
 export function FormularioProducto({
     datosForm,
@@ -75,6 +100,39 @@ export function FormularioProducto({
                 </div>
 
                 <div className={styles.campo}>
+                    <label htmlFor="categoria">Categoría (opcional)</label>
+                    <input
+                        id="categoria"
+                        type="text"
+                        placeholder="Ej.: Literatura clásica"
+                        name="categoria"
+                        value={datosForm.categoria}
+                        onChange={manejarCambio}
+                    />
+                </div>
+
+                <div className={styles.campo}>
+                    <label htmlFor="descripcion">Descripción (opcional)</label>
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        placeholder="Escribí una breve descripción del libro..."
+                        value={datosForm.descripcion}
+                        onChange={manejarCambio}
+                        rows={4}
+                    />
+                </div>
+
+                <ContenedorDestacado>
+                    <CheckboxDestacado
+                        name="destacado"
+                        checked={datosForm.destacado}
+                        onChange={manejarCambio}
+                    />
+                    Mostrar este libro como producto destacado
+                </ContenedorDestacado>
+
+                <div className={styles.campo}>
                     <label htmlFor="imagen">Portada del libro</label>
                     <input
                         id="imagen"
@@ -85,10 +143,15 @@ export function FormularioProducto({
                         onChange={manejarCambioImagen}
                         required={!modoEdicion}
                     />
+
                     {modoEdicion && datosForm.imagen && (
                         <div>
                             <p>Imagen actual:</p>
-                            <img src={datosForm.imagen} alt="Imagen actual del libro" style={{width: 100}} />
+                            <img
+                                src={datosForm.imagen}
+                                alt="Imagen actual del libro"
+                                style={{ width: 100 }}
+                            />
                         </div>
                     )}
                 </div>
@@ -110,10 +173,10 @@ export function FormularioProducto({
                         Cancelar edición
                     </button>
                 )}
-                
+
                 {cargando && (
                     <p className={styles.mensajeCarga} role="status">
-                        Estamos procesando la imagen. Esperá un momento...
+                        <Spinner />
                     </p>
                 )}
             </form>
