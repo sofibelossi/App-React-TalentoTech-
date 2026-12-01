@@ -6,11 +6,6 @@ import { Spinner } from '../Spinner/Spinner';
 const ProtectedRoute = ({children, rolesPermitidos = []}) => {
     const {user, loading} = useAuth();
 
-    console.log('Usuario:', user);
-    console.log('Rol:', user?.rol);
-    console.log('Cargando:', loading);
-    console.log('Roles permitidos:', rolesPermitidos);
-
     if (loading) {
         return <Spinner/>;
     }
